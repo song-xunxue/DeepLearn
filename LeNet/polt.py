@@ -3,7 +3,7 @@ from torchvision import transforms
 import torch.utils.data as Data
 import numpy as np
 import matplotlib
-matplotlib.use('TkAgg')
+matplotlib.use('TkAgg') #高版本matplotlib库的问题，强制使用后端
 import matplotlib.pyplot as plt
 
 #下载数据，需要等待一会
@@ -26,7 +26,7 @@ if __name__ == '__main__':
         if step>0:
             break
     # 移除四维张量的一维并转化为numpy数组
-    # 这里假设 b_x 的形状为 (64,  1,224, 224)，经过 squeeze() 后变为 (64, 224, 224)
+    # 这里假设 b_x 的形状为 (64, 1 , 224 , 224)，经过 squeeze() 后变为 (64, 224, 224)
     batch_x=b_x.squeeze().numpy()
     batch_y=b_y.numpy()
     class_label=train_data.classes
