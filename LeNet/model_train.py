@@ -19,15 +19,20 @@ from model import LeNet #导入自定义的LeNet
 def train_val_data_process():
     train_data = FashionMNIST(root='./data',
                               train=True,
-                              transform=transforms.Compose([transforms.Resize(size=28), transforms.ToTensor()]),
+                              transform=transforms.Compose([transforms.Resize(size=28), transforms.ToTensor()]),#transform= 只接受一个函数 必须Compose包装
                               download=True)
+    # transform = lambda img: transforms.ToTensor()(
+    #     transforms.Resize(size=28)(img)
+    # )
     #模型输入是28*28的
 
     #训练集合验证集数据的划分
     train_data,val_data=Data.random_split(train_data,
                                           [round(0.8*len(train_data)),round(0.2*len(train_data))])
+    # random_split 不接收比例只接受数字 round四舍五入
 
     #数据批次的划分
+    #shuffle打乱数据 num_workers创建两个子进程
     train_dataloader=Data.DataLoader(dataset=train_data,
                                      batch_size=64,
                                      shuffle=True,
@@ -48,6 +53,7 @@ def train_model_process(model,train_dataloader,val_dataloader,num_epochs): #训�
     optimizer=torch.optim.Adam(model.parameters(),0.001)
     #损失函数 交叉熵
     criterion=nn.CrossEntropyLoss()
+
     #模型放入设备之中 得到实例化模型
     model=model.to(device)
     #复制当前模型的参数
@@ -81,7 +87,9 @@ def train_model_process(model,train_dataloader,val_dataloader,num_epochs): #训�
 
         #对 训练集\验证集 每一个batch的值进行传播
         # 模型训练过程
-        for setp,(b_x,b_y) in enumerate(train_dataloader):
+        for setp,(b_x,b_y) in enumerate(train_dataloader): # setp 编号  b_x [B C W H]->[64,1,28,28] b_y标签
+            # ( 一批图片 [64,1,28,28], 一批标签 [64] )
+
             #将特征b_x放入设备
             b_x=b_x.to(device)
             #将数据标签b_y放入设备
@@ -92,7 +100,7 @@ def train_model_process(model,train_dataloader,val_dataloader,num_epochs): #训�
             #前向传播的过程，输入为一个batch，输出为batch的一个预测，是一个概率值张量
             output=model(b_x)
             #根据输出确认每一行最大值对应的行标，也就是类别
-            # output的形状是[128, 10]
+            # output的形状是[64, 10]
             # （在此训练集下，只有10个类别，输出的每一列是大小为10的一个列表，每一个值代表这个batch属于这个行标对应类的得分，概率）
             # （取概率最大的那个值作为预测的标签，这里得到的是下标）
             pre_lab=torch.argmax(output,dim=1)

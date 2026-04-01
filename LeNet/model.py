@@ -11,7 +11,7 @@ class LeNet(nn.Module):
 
         #第一层是输入层，输入28*28(通道数1)
         #第二层是卷积层 卷积核5*5*1（通道数6） 调用nn库中的卷积类Conv 二维使用2d
-        self.c1=nn.Conv2d(in_channels=1,out_channels=6,kernel_size=5,padding=2,stride=1)
+        self.c1=nn.Conv2d(in_channels=1,out_channels=6,kernel_size=5,padding=2,stride=1) # [B C W H]->[-1,6,28,28]
         self.sig=nn.Sigmoid()
         #第三层平均池化层 二维调用2，三维调用nn.AvgPool3d
         self.s3=nn.AvgPool2d(kernel_size=2,stride=2)
