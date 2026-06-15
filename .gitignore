@@ -1,7 +1,0 @@
-# 通用忽略规则（编译产物 / IDE / OS / 密钥 / 模型大文件等）
-# 见全局 ~/.gitignore_global（git config core.excludesfile）
-# 本文件只放本仓库的专属规则
-
-# PyTorch 模型权重与训练曲线图（大文件，不进库）
-*.pth
-*.png

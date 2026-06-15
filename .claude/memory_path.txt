@@ -1,8 +1,0 @@
-记忆目录完整路径:
-C:\Users\26904\.claude\projects\D--code-Git-Local-DeepLearn\memory\
-
-推导规则:
-1. 取当前工作目录绝对路径（如 D:\code\Git_Local\DeepLearn）
-2. 去除盘符冒号（D: → D），将所有反斜杠替换为 -（\ → -）
-3. 拼接为 C:\Users\<用户名>\.claude\projects\<推导结果>\memory\
-4. 示例: D:\code\Git_Local\DeepLearn → C:\Users\26904\.claude\projects\D--code-Git-Local-DeepLearn\memory\
